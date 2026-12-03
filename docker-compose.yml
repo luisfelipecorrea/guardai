@@ -1,0 +1,15 @@
+services:
+  guardai:
+    build: ./docker
+    image: guardai-hermes
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    volumes:
+      # Projeto: o Hermes roda dentro da pasta que tem o AGENTS.md
+      - ./:/workspace
+      # Configuração e chaves do Hermes ficam fora do repositório
+      - hermes-home:/root/.hermes
+
+volumes:
+  hermes-home:

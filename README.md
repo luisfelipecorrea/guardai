@@ -1,3 +1,71 @@
+# 🛡️ GuardAI: DIO Agent especialista em cibersegurança
+
+> Desafio de Projeto do **Bootcamp AWS Cibersegurança** da [DIO](https://dio.me), feito sobre o repositório base [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent).
+
+## A especialização, e por quê
+
+Transformei o DIO Agent no **GuardAI**, um mentor de segurança de aplicações (AppSec). Um chat genérico, quando recebe um código vulnerável, costuma devolver o patch direto. O GuardAI faz o que um profissional de segurança faria: **pergunta o contexto**, identifica a falha com referências reais (OWASP Top 10, CWE, MITRE ATT&CK), avalia **impacto, probabilidade e severidade**, orienta a correção pela causa e **valida** o resultado.
+
+Nenhum modelo foi treinado: a especialização é feita só com arquivos em Markdown que o harness lê.
+
+## Arquivos criados ou alterados
+
+| Tipo | Arquivo | O que faz |
+|------|---------|-----------|
+| Skill (nova) | [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | Roteiro da análise em 7 etapas, com regras defensivas |
+| Skill (nova) | [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) | Explicação da skill para pessoas |
+| Skill (nova) | [`skills/vulnerability-analysis/report-template.md`](skills/vulnerability-analysis/report-template.md) | Formato padrão do relatório (melhoria escolhida) |
+| Conhecimento (novo) | [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | Vulnerabilidade, ameaça, risco, tríade CIA, avaliação de risco e boas práticas |
+| Persona (alterado) | [`agent/persona.md`](agent/persona.md) | Seção "Modo GuardAI": postura de especialista em AppSec, ética e "perguntar antes de agir" |
+| Agente (alterado) | [`AGENTS.md`](AGENTS.md) | Nova linha na tabela de skills e o novo arquivo na base de conhecimento |
+| Laboratório (novo) | [`lab/app.py`](lab/app.py) | Login propositalmente vulnerável a SQL Injection |
+| Laboratório (novo) | [`lab/app_seguro.py`](lab/app_seguro.py) | O mesmo login corrigido com consulta parametrizada |
+| Laboratório (novo) | [`lab/test_login.py`](lab/test_login.py) | Teste que confirma a falha no `app.py` e a mitigação no `app_seguro.py` |
+| Ambiente (novo) | [`docker/Dockerfile`](docker/Dockerfile) e [`docker-compose.yml`](docker-compose.yml) | Container com o Hermes para rodar o agente isolado |
+| Documentação (nova) | [`docs/rodando-no-hermes.md`](docs/rodando-no-hermes.md) | Como rodar no Hermes (WSL ou Docker) e o roteiro de teste |
+| Evidências | [`docs/prints/`](docs/prints/README.md) | Prints das análises conduzidas pelo agente |
+
+## Melhoria escolhida: análise sempre no mesmo formato
+
+Das ideias de evolução do desafio, escolhi fazer a análise **sair sempre no mesmo formato**. Toda análise termina no [`report-template.md`](skills/vulnerability-analysis/report-template.md), com alvo, ambiente, referências, pilar CIA, impacto, probabilidade, severidade, correção, validação e status. Assim dá para comparar casos diferentes lado a lado, como num registro de vulnerabilidades de verdade.
+
+## Como rodar
+
+Resumo (detalhes em [`docs/rodando-no-hermes.md`](docs/rodando-no-hermes.md)):
+
+```bash
+# 1. Instale o Hermes (Linux ou WSL)
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+hermes setup
+
+# 2. Abra o Hermes NA PASTA do projeto
+cd guardai-dio-agent
+hermes
+```
+
+Ou em container: `docker compose build` e depois `docker compose run --rm guardai`.
+
+Para validar a correção do laboratório sem IA nenhuma:
+
+```bash
+python3 lab/test_login.py
+```
+
+```
+[OK] app.py: login legítimo funciona
+[OK] app.py: senha errada é recusada
+[OK] app.py: SQL Injection ENTRA sem senha (falha confirmada)
+[OK] app_seguro.py: login legítimo funciona
+[OK] app_seguro.py: senha errada é recusada
+[OK] app_seguro.py: SQL Injection é bloqueado (mitigado)
+```
+
+## Cuidados éticos
+
+Todos os testes usam só o código de laboratório deste repositório. A skill recusa alvos de terceiros, explica a exploração sem entregar ferramentas de ataque e não sugere comandos que alteram o sistema antes de entender o contexto.
+
+---
+
 # 🤖 DIO Agent
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
@@ -57,6 +125,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades (GuardAI)](skills/vulnerability-analysis/SKILL.md) | Analisa código ou servidor como um profissional de AppSec: contexto, risco e correção | "Esse login em Python tem alguma falha?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -120,11 +189,17 @@ dio-agent/
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           O que o agente sabe sobre a DIO e sobre segurança
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   └── vulnerability-analysis/   Skill do GuardAI
+├── lab/                     Código de laboratório (vulnerável e corrigido) e teste
+├── docker/                  Dockerfile do Hermes
+├── docker-compose.yml       Sobe o Hermes em container
 └── docs/
     ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+    ├── youcom-mcp.md        Como conectar a busca do You.com
+    ├── rodando-no-hermes.md Como rodar o GuardAI e o roteiro de teste
+    └── prints/              Evidências das análises
 ```
 
 ---
