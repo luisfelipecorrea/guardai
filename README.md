@@ -39,7 +39,7 @@ curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 hermes setup
 
 # 2. Abra o Hermes NA PASTA do projeto
-cd guardai-dio-agent
+cd guardai
 hermes
 ```
 

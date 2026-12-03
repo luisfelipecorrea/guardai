@@ -27,8 +27,8 @@ Há dois caminhos: direto no WSL (como na aula) ou dentro de um container Docker
 4. Clone o projeto e abra o Hermes dentro dele:
 
    ```bash
-   git clone https://github.com/<seu-usuario>/guardai-dio-agent.git
-   cd guardai-dio-agent
+   git clone https://github.com/luisfelipecorrea/guardai.git
+   cd guardai
    hermes
    ```
 
