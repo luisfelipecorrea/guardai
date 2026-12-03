@@ -32,8 +32,16 @@ if ! grep -q '.local/bin' "$HOME/.bashrc" 2>/dev/null; then
     echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
 fi
 
-passo "3/4 Baixando o projeto GuardAI em $DEST"
-if [ -d "$DEST/.git" ]; then
+# Se o script estiver dentro de uma cópia do projeto (ex.: zip extraído), usa essa cópia
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)"
+if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/../AGENTS.md" ] && [ -z "${GUARDAI_DIR:-}" ]; then
+    DEST="$(cd "$SCRIPT_DIR/.." && pwd)"
+fi
+
+passo "3/4 Preparando o projeto GuardAI em $DEST"
+if [ -f "$DEST/AGENTS.md" ] && [ ! -d "$DEST/.git" ]; then
+    echo "Usando a cópia local do projeto (sem Git)."
+elif [ -d "$DEST/.git" ]; then
     git -C "$DEST" pull --ff-only
 else
     git clone "$REPO_URL" "$DEST"
