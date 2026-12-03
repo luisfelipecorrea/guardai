@@ -2,7 +2,23 @@
 
 Há dois caminhos: direto no WSL (como na aula) ou dentro de um container Docker. Nos dois, o Hermes precisa ser aberto **na pasta do projeto**, a que tem o `AGENTS.md`. Aberto em outro lugar, ele não encontra a skill nem o conhecimento.
 
-## Opção A: WSL (Windows)
+## Jeito rápido: scripts prontos
+
+1. **Windows:** baixe [`scripts/instalar-wsl.ps1`](../scripts/instalar-wsl.ps1) e rode no PowerShell como administrador:
+
+   ```powershell
+   Set-ExecutionPolicy -Scope Process Bypass -Force; .\instalar-wsl.ps1
+   ```
+
+2. **Ubuntu (WSL):** abra o Ubuntu e rode:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/luisfelipecorrea/guardai/main/scripts/setup-guardai.sh | bash
+   ```
+
+   Ele instala as dependências e o Hermes, baixa o projeto em `~/guardai` e roda o teste do laboratório. Depois é só `hermes setup` e `cd ~/guardai && hermes`.
+
+## Opção A: WSL (Windows), passo a passo
 
 1. Instale o WSL com Ubuntu, num PowerShell como administrador, e reinicie quando pedir:
 
