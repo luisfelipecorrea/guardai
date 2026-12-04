@@ -14,7 +14,7 @@ O achado:
 - Quando: entre 23h20 e 23h55 de uma quinta-feira, horário de Brasília
 - O que o GuardDuty descreve: muitas tentativas de login por SSH na porta 22 contra a instância, partindo de um endereço IP externo, durante cerca de meia hora
 
-Quem vai ler sua resposta: eu mesmo, administrador de redes e sistemas Windows/Linux que está estudando segurança na AWS. Conheço bem Linux e SSH, mas ainda estou aprendendo os serviços de segurança da AWS.
+Quem vai ler sua resposta: um analista N3 de infraestrutura e segurança, responsável por escalonamentos e resposta a incidentes. Tem experiência sólida em Linux, Windows Server e Active Directory, administra firewalls FortiGate (políticas, VPN SSL/IPsec, IPS e análise de logs no FortiAnalyzer) e opera o Wazuh como SIEM/XDR (regras, decoders, correlação de alertas e resposta ativa). Domina SSH, redes e triagem de incidentes, mas ainda está ganhando experiência nos serviços de segurança da AWS (GuardDuty, CloudTrail, VPC Flow Logs, security groups). Não explique o básico de redes ou Linux; quando citar um serviço da AWS, diga em uma linha o que ele faz e, se ajudar, compare com o equivalente no FortiGate ou no Wazuh.
 
 O que eu preciso ao final: decidir se fecho o acesso SSH da instância agora ou se ainda tenho tempo de coletar evidências antes de agir, e saber o que preciso registrar para documentar o caso.
 
@@ -49,7 +49,7 @@ Se algum dado que você precisa para concluir não estiver acima, pergunte antes
 | Parte | Decisão | Motivo |
 |-------|---------|--------|
 | Achado | Tipo, recurso, severidade, janela de tempo e descrição com minhas palavras | A IA precisa saber exatamente qual alerta está investigando, não um alerta genérico |
-| Leitor | Eu, com nível em Linux e em AWS deixado claro | Define a profundidade: sem explicar SSH, mas explicando os serviços da AWS |
+| Leitor | Analista N3 com FortiGate e Wazuh, iniciante nos serviços de segurança da AWS | Define a profundidade: sem explicar redes e Linux, mas traduzindo cada serviço da AWS para ferramentas que ele já opera |
 | Decisão final | Fechar o SSH agora ou coletar evidências antes | A análise serve para agir, não para parecer completa |
 | Contexto | O que é laboratório, quem acessa, controles que existem e os que **não** existem | Sem isso a IA inventa o ambiente; dizer o que falta (Flow Logs, fail2ban) evita que ela peça evidência que não existe |
 | Hipótese do próprio teste | Mencionei o Medusa, mas sem confirmar o horário | Caso propositalmente ambíguo: a resposta óbvia ("foi você") pode estar errada |
